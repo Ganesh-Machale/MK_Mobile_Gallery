@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "./glassmorphism.css";
+
+:root {
+  --background: #FFFFFF;
+  --secondary-bg: #F3F8FF;
+  --primary-blue: #168BFF;
+  --electric-blue: #00D4FF;
+  --ink: #0B1730;
+  --secondary-text: #475569;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(22, 139, 255, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(22, 139, 255, 0.12), transparent 36%),
+      radial-gradient(circle at 90% 18%, rgba(0, 212, 255, 0.12), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(22, 139, 255, 0.08), transparent 50%),
+      #FFFFFF;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.6s ease-out both;
+}
+
+/* Custom subtle light scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 23, 48, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 139, 255, 0.55);
+}
