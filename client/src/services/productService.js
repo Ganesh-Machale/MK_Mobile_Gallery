@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+import api from './api';
 
 export const NEW_ARRIVAL_DAYS = 14;
 
@@ -12,31 +12,34 @@ export function isNewArrival(createdAt) {
 
 export async function fetchPublicProducts(params = {}) {
   try {
-    const query = new URLSearchParams();
-    Object.entries(params).forEach(([key, value]) => {
-      if (value !== undefined && value !== null && value !== '') {
-        query.set(key, String(value));
-      }
-    });
-
-    const url = `${API_BASE}/api/products${query.toString() ? `?${query.toString()}` : ''}`;
-    const response = await fetch(url, {
-      headers: { Accept: 'application/json' },
-    });
-
-    if (!response.ok) {
-      return { products: [], connected: false };
-    }
-
-    const contentType = response.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) {
-      return { products: [], connected: false };
-    }
-
-    const data = await response.json();
+    const { data } = await api.get('/api/products', { params });
     const products = Array.isArray(data) ? data : data.products || [];
     return { products, connected: true };
   } catch {
     return { products: [], connected: false };
   }
+}
+
+export async function fetchProductById(id) {
+  const { data } = await api.get(`/api/products/${id}`);
+  return data.product;
+}
+
+export async function createProduct(formData) {
+  const { data } = await api.post('/api/products', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return data.product;
+}
+
+export async function updateProduct(id, formData) {
+  const { data } = await api.put(`/api/products/${id}`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return data.product;
+}
+
+export async function archiveProduct(id) {
+  const { data } = await api.delete(`/api/products/${id}`);
+  return data;
 }
