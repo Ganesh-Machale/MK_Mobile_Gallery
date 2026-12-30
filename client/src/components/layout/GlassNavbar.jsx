@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Smartphone } from 'lucide-react';
+import { Menu, X, Smartphone, LogIn, LogOut, User } from 'lucide-react';
 import BrandLogoMark from '../common/BrandLogoMark';
 import GlassButton from '../common/GlassButton';
+import { useAuth } from '../../context/AuthContext';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/', type: 'route' },
@@ -17,6 +18,7 @@ export default function GlassNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, userLogout } = useAuth();
 
   const isActiveLink = (item) => {
     if (item.type === 'route') {
@@ -39,6 +41,11 @@ export default function GlassNavbar() {
       return;
     }
     document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleUserLogout = async () => {
+    await userLogout();
+    setMobileOpen(false);
   };
 
   return (
@@ -96,8 +103,8 @@ export default function GlassNavbar() {
             })}
           </nav>
 
-          {/* Right: Explore Phones CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Right: Explore Phones CTA + Customer Sign In + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
             <GlassButton
               to="/products"
               variant="primary"
@@ -106,6 +113,32 @@ export default function GlassNavbar() {
               <Smartphone className="w-4 h-4" />
               Explore Phones
             </GlassButton>
+
+            {user ? (
+              <div className="hidden sm:flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#168BFF]/10 text-[#0B1730] border border-[#168BFF]/20">
+                  <User className="w-3.5 h-3.5 text-[#168BFF]" />
+                  {user.name.split(' ')[0]}
+                </span>
+                <GlassButton
+                  variant="secondary"
+                  onClick={handleUserLogout}
+                  className="px-3 py-2 text-xs"
+                >
+                  <LogOut className="w-3.5 h-3.5 text-rose-600" />
+                  Logout
+                </GlassButton>
+              </div>
+            ) : (
+              <GlassButton
+                to="/login"
+                variant="secondary"
+                className="hidden sm:inline-flex px-3.5 py-2 text-xs sm:text-sm"
+              >
+                <LogIn className="w-4 h-4 text-[#168BFF]" />
+                Sign In
+              </GlassButton>
+            )}
 
             <button
               type="button"
@@ -156,7 +189,7 @@ export default function GlassNavbar() {
                 );
               })}
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-col gap-2">
                 <GlassButton
                   to="/products"
                   variant="primary"
@@ -166,6 +199,27 @@ export default function GlassNavbar() {
                   <Smartphone className="w-4 h-4" />
                   Explore Phones
                 </GlassButton>
+
+                {user ? (
+                  <GlassButton
+                    variant="secondary"
+                    className="w-full"
+                    onClick={handleUserLogout}
+                  >
+                    <LogOut className="w-4 h-4 text-rose-600" />
+                    Logout ({user.name.split(' ')[0]})
+                  </GlassButton>
+                ) : (
+                  <GlassButton
+                    to="/login"
+                    variant="secondary"
+                    className="w-full"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <LogIn className="w-4 h-4 text-[#168BFF]" />
+                    Sign In
+                  </GlassButton>
+                )}
               </div>
             </nav>
           </div>
